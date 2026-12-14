@@ -3,3 +3,5 @@
 !*.py
 !*.rar
 !.gitignore
+!index.html
+!script.js

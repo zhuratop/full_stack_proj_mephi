@@ -39,7 +39,18 @@ def process(image_id: int):
     _, png = cv2.imencode(".png", binary)
     return Response(png.tobytes())
 
+@app.get("/")
+def index_page():
+    # Когда открываешь главную страницу, отдаём index.html рядом с main.py.
+    return FileResponse(Path(__file__).with_name("index.html"))
 
+
+@app.get("/script.js")
+def serve_script():
+    return FileResponse(
+        Path(__file__).with_name("script.js"),
+        media_type="text/javascript",
+    )
 
 if __name__ == "__main__":
     import uvicorn
